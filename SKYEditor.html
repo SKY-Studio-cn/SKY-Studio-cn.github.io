@@ -4,27 +4,960 @@
   <link rel="icon" type="image/svg+xml" href="SKY Studio.svg">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SKYEditor — 独立站 | SKY Studio</title>
-  <meta name="description" content="SKYEditor 独立站入口：SKY Studio 基于 TurboWarp 打造的国产 Scratch 编辑器，目前处于内测阶段。">
-  <meta http-equiv="refresh" content="0; url=https://sky-editor.github.io/">
-  <link rel="canonical" href="https://sky-editor.github.io/">
-  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <title>SKYEditor — 愿此行，终抵群星 | SKY Studio</title>
+  <link rel="canonical" href="https://sky-studio-io.github.io/SKYEditor.html">
+  <meta name="description" content="SKYEditor 内测版代号 ：SKY Studio 基于 TurboWarp 打造的国产 Scratch 编辑器。愿此行，终抵群星。">
   <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sky: { light:'#E6EEFF', DEFAULT:'#84A9FF', dark:'#3B7BFF', darker:'#1E5BFF' }
+          },
+          fontFamily: { sans: ['Inter','system-ui','sans-serif'] },
+        },
+      }
+    }
+  </script>
+
   <style>
-    body { background: #FFFFFF; }
-    .brand-text { color: #1E5BFF; }
-  </style>
+    :root {
+      --header-h: 84px;
+      --page-bg: #F0F5FF;
+      --brand: #1E5BFF;
+      --brand-mid: #3B7BFF;
+      --brand-light: #84A9FF;
+    }
+
+    * { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background-color: var(--page-bg);
+      background-image: none;
+      color: #1F2937;
+      overflow-x: hidden;
+    }
+
+    /* ================= 满屏区块 ================= */
+    .screen {
+      box-sizing: border-box;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: calc(var(--header-h) + 1rem) 1.25rem 2.75rem;
+      position: relative;
+      background: transparent;
+    }
+    .screen-inner { width: 100%; max-width: 68rem; margin: 0 auto; }
+
+    /* ================= 导航 ================= */
+
+    /* ================= Hero ================= */
+    .brand-mark {
+      margin: 0 0 clamp(.7rem, 1.8vh, 1.2rem);
+      padding-left: .18em;
+      font-size: clamp(.86rem, 1.7vw, 1.15rem);
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      line-height: 1.2;
+      color: #14305C;
+    }
+
+    .product-name {
+      margin: 0;
+      font-size: clamp(3rem, 9vw, 7rem);
+      line-height: 1.02;
+      font-weight: 800;
+      letter-spacing: -0.045em;
+      background: linear-gradient(180deg, #1E5BFF 0%, #2C63C8 55%, #3B7BFF 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+    }
+
+    .hero-hairline {
+      width: clamp(160px, 24vw, 380px);
+      height: 1px;
+      border: 0;
+      margin: clamp(1rem, 2.4vh, 1.6rem) auto clamp(1rem, 2.2vh, 1.5rem);
+      background: rgba(16, 32, 58, .12);
+    }
+
+    .hero-sub {
+      font-size: clamp(.9rem, 1.45vw, 1.1rem);
+      color: #64748B;
+      letter-spacing: .02em;
+      margin: 0 0 .5rem;
+      font-weight: 500;
+    }
+
+    /* 统一口号 */
+    .hero-motto {
+      margin: 0 auto clamp(.9rem, 2vh, 1.3rem);
+      font-size: clamp(1.15rem, 2.6vw, 1.9rem);
+      font-weight: 700;
+      letter-spacing: .12em;
+      color: #14305C;
+      line-height: 1.5;
+    }
+
+    /* 内测标识 */
+    .beta-line {
+      font-size: clamp(.78rem, 1.05vw, .9rem);
+      color: #64748B;
+      letter-spacing: .06em;
+      margin: 0;
+    }
+    .beta-line strong { color: var(--brand); font-weight: 700; }
+    .beta-cta { margin: clamp(.95rem, 2.4vh, 1.7rem) 0 0; }
+
+    .hero-desc {
+      font-size: clamp(.8rem, 1.05vw, .93rem);
+      color: #94A3B8;
+      max-width: 40rem;
+      margin: 0 auto clamp(1.1rem, 2.4vh, 1.8rem);
+      line-height: 1.75;
+    }
+
+    .version-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      padding: .32rem .85rem;
+      border-radius: 999px;
+      background: transparent;
+      border: 1px solid rgba(30,91,255,.22);
+      color: var(--brand);
+      font-size: clamp(.7rem, .95vw, .8rem);
+      font-weight: 600;
+      letter-spacing: .04em;
+      margin-bottom: clamp(1rem, 2.2vh, 1.6rem);
+    }
+    .version-pill i { font-size: .62rem; }
+
+    /* ================= 通用区块标题 ================= */
+    .section-eyebrow {
+      font-size: clamp(.66rem, .95vw, .8rem);
+      letter-spacing: .26em;
+      text-transform: uppercase;
+      color: var(--brand);
+      font-weight: 700;
+      margin: 0 0 .7rem;
+    }
+    .section-title {
+      font-size: clamp(1.4rem, 3vw, 2.35rem);
+      font-weight: 800;
+      color: #111827;
+      line-height: 1.25;
+      margin: 0 0 .65rem;
+    }
+    .section-sub {
+      font-size: clamp(.82rem, 1.1vw, .98rem);
+      color: #94A3B8;
+      margin: 0 0 clamp(1.4rem, 3vh, 2.2rem);
+    }
+
+    /* ================= 卡片 ================= */
+    .card-hover { transition: all .35s cubic-bezier(.25,.46,.45,.94); }
+    .card-hover:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 48px rgba(30,91,255,.16), 0 4px 12px rgba(30,91,255,.08);
+    }
+
+    /* TW 式特性条目 */
+    .feat {
+      display: flex;
+      gap: clamp(.7rem, 1.4vw, 1.05rem);
+      align-items: flex-start;
+      padding: clamp(.7rem, 1.5vh, 1.05rem) clamp(.75rem, 1.1vw, 1.1rem);
+      border-radius: .9rem;
+      transition: background .28s ease, transform .28s ease;
+    }
+    .feat:hover { background: rgba(230,238,255,.72); transform: translateX(3px); }
+    .feat-idx {
+      flex: none;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: clamp(.68rem, .9vw, .78rem);
+      font-weight: 700;
+      color: var(--brand);
+      letter-spacing: .06em;
+      padding-top: .28rem;
+      width: 1.8rem;
+    }
+    .feat-title {
+      font-size: clamp(.92rem, 1.25vw, 1.06rem);
+      font-weight: 700;
+      color: #111827;
+      margin: 0 0 .18rem;
+      line-height: 1.35;
+    }
+    .feat-title span { font-weight: 500; color: #9CA3AF; font-size: .76em; letter-spacing: .02em; }
+    .feat-desc {
+      font-size: clamp(.76rem, 1vw, .87rem);
+      color: #64748B;
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      padding: .3rem .72rem;
+      border-radius: 999px;
+      background: rgba(255,255,255,.75);
+      border: 1px solid rgba(30,91,255,.14);
+      color: #3F5B87;
+      font-size: clamp(.68rem, .9vw, .78rem);
+      font-weight: 500;
+    }
+
+    .btn-glow { transition: all .3s ease; }
+    .btn-glow:hover { box-shadow: 0 8px 32px rgba(30,91,255,.35), 0 2px 8px rgba(30,91,255,.2); }
+
+    .btn-glow-outline { transition: all .3s ease; }
+    .btn-glow-outline:hover { box-shadow: 0 6px 24px rgba(30,91,255,.15), 0 1px 4px rgba(30,91,255,.1); }
+
+    /* ================= 未开放按钮（禁用态 + 悬停提示） ================= */
+    .btn-soon {
+      position: relative;
+      cursor: not-allowed !important;
+      background: #E4E9F2 !important;
+      color: #98A2B3 !important;
+      border: 2px solid #E4E9F2 !important;
+      box-shadow: none !important;
+      user-select: none;
+    }
+    .btn-soon:hover, .btn-soon:focus { box-shadow: none !important; }
+    .btn-soon i { color: #AEB7C6 !important; }
+    .btn-soon::after {
+      content: attr(data-tip);
+      position: absolute;
+      bottom: calc(100% + .6rem);
+      left: 50%;
+      transform: translate(-50%, .35rem);
+      padding: .4rem .72rem;
+      border-radius: .5rem;
+      background: rgba(17,24,39,.96);
+      color: #fff;
+      box-shadow: 0 8px 22px rgba(17,24,39,.28);
+      font-size: .75rem;
+      font-weight: 500;
+      line-height: 1.2;
+      letter-spacing: .02em;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .22s ease, transform .22s ease;
+      z-index: 30;
+    }
+    .btn-soon::before {
+      content: '';
+      position: absolute;
+      bottom: calc(100% + .2rem);
+      left: 50%;
+      transform: translateX(-50%);
+      border: 5px solid transparent;
+      border-top-color: rgba(17,24,39,.94);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .22s ease;
+      z-index: 30;
+    }
+    .btn-soon:hover::after, .btn-soon:focus-visible::after {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+    .btn-soon:hover::before, .btn-soon:focus-visible::before { opacity: 1; }
+
+    /* ================= 截图占位 ================= */
+    .shot {
+      aspect-ratio: 16 / 10;
+      border: 2px dashed #C7D2FE;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #E9EFFF 0%, #F5F8FF 100%);
+      display: flex; align-items: center; justify-content: center;
+      color: #94A3B8;
+      font-size: .85rem;
+      transition: all .35s cubic-bezier(.25,.46,.45,.94);
+      margin-bottom: clamp(.6rem, 1.2vh, .9rem);
+    }
+    .shot:hover {
+      border-color: var(--brand-light);
+      color: var(--brand-mid);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 36px rgba(30,91,255,.12);
+    }
+
+    /* ================= 兼容性表格 ================= */
+    .compat { width: 100%; border-collapse: collapse; font-size: clamp(.75rem, .98vw, .86rem); }
+    .compat th {
+      text-align: left;
+      font-weight: 700;
+      color: #374151;
+      padding: .55rem .7rem;
+      border-bottom: 1px solid rgba(30,91,255,.16);
+      white-space: nowrap;
+    }
+    .compat td { padding: .58rem .7rem; color: #64748B; border-bottom: 1px solid rgba(15,32,58,.07); }
+    .compat tr:last-child td { border-bottom: 0; }
+    .ok { color: #15803D; font-weight: 600; white-space: nowrap; }
+    .no { color: #B45309; font-weight: 600; white-space: nowrap; }
+
+    /* ================= 页脚 ================= */
+    .footer-link { color: #9CA3AF; transition: color .2s ease; }
+    .footer-link:hover { color: #FFFFFF; }
+
+    /* ================= 小屏适配 ================= */
+    @media (max-width: 900px), (max-height: 720px) {
+      :root { --header-h: 72px; }
+      .screen { padding: calc(var(--header-h) + .75rem) 1rem 2rem; }
+      .product-name { font-size: clamp(2.4rem, 12vw, 3.6rem); }
+    }
+    @media (max-height: 640px) {
+      .hero-desc { display: none; }
+    }
+  
+    /* ================= 全站统一顶栏（SKY Studio） ================= */
+    :root { --brand: #1E5BFF; --header-h: 84px; }
+    @media (max-width: 900px) {
+      :root { --header-h: 72px; }
+    }
+  
+    /* ================= 统一顶栏 v3（悬浮胶囊 · 三列网格 · 居中 LOGO · 产品下拉） ================= */
+    /* 悬浮胶囊外壳：整条顶栏是一枚停靠在页面顶部的圆角胶囊 */
+    .site-header {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 50;
+      height: auto;
+      padding: 14px 20px 0;
+      background: none;
+      border: 0; box-shadow: none;
+      pointer-events: none;   /* 胶囊之外的空白区域不拦截页面点击 */
+    }
+    .header-inner {
+      pointer-events: auto;
+      position: relative; isolation: isolate;
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+      column-gap: 6px;
+      width: 100%; max-width: 980px; height: 56px;
+      margin: 0 auto; padding: 0 22px;
+      border-radius: 999px;
+      background: transparent;
+      border: 0;
+    }
+    /* 胶囊背板：顶部静止时完全透明（贴背景），下滚超过 8px 才浮出胶囊底色
+       数值沿用原顶栏：白 82% + blur(14px) + 1px rgba(30,91,255,.08) + 0 2px 18px rgba(15,35,95,.07) */
+    .header-inner::before {
+      content: ''; position: absolute; inset: 0; z-index: -1;
+      border-radius: inherit; pointer-events: none;
+      background: rgba(255, 255, 255, .72);
+      -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+      border: 1px solid rgba(30, 91, 255, .08);
+      box-shadow: 0 2px 18px rgba(15, 35, 95, .07);
+      opacity: 0;
+      transition: opacity .3s ease;
+    }
+    .site-header.is-scrolled .header-inner::before { opacity: 1; }
+    .nav-group { display: none; align-items: center; }
+    .nav-group-left { grid-column: 1; justify-self: start; }
+    .nav-group-right { grid-column: 3; justify-self: end; }
+    .brand-logo { grid-column: 2; justify-self: center; display: flex; align-items: center; justify-content: center; padding: 0 10px; }
+    .brand-logo img { width: 36px; height: 36px; display: block; }
+    @media (min-width: 768px) { .nav-group { display: flex; } }
+
+    /* 导航项：每一项自身也是一枚小胶囊，交互由下划线改为胶囊底色 */
+    .site-header .nav-item {
+      position: relative; display: inline-flex; align-items: center;
+      padding: .45rem .95rem; margin: 0 2px;
+      border-radius: 999px;
+      color: #4B5563; font-weight: 500; font-size: .9375rem;
+      white-space: nowrap; letter-spacing: .01em;
+      background: transparent; border: 0; cursor: pointer; font-family: inherit;
+      transition: color .22s ease, background-color .22s ease, box-shadow .22s ease;
+    }
+    .site-header .nav-item:hover { color: #111827; background: rgba(16, 32, 58, .055); }
+    .site-header .nav-item.nav-current {
+      color: var(--brand); font-weight: 600;
+      background: rgba(30, 91, 255, .09);
+    }
+    .site-header .nav-item.nav-current:hover { background: rgba(30, 91, 255, .13); }
+    .nav-drop.open .nav-item { color: #111827; background: rgba(16, 32, 58, .055); }
+    .drop-caret { margin-left: .3rem; font-size: .75rem; transition: transform .2s ease; }
+    .nav-drop.open .drop-caret { transform: rotate(180deg); }
+
+    /* 产品下拉面板（自定义，非原生 select） */
+    .nav-drop { position: relative; display: flex; align-items: center; }
+    .drop-panel {
+      position: absolute; top: calc(100% + 14px); left: 0;
+      min-width: 328px; max-width: calc(100vw - 44px); padding: 8px;
+      background: rgba(255, 255, 255, .97);
+      -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+      border: 1px solid rgba(30, 91, 255, .12); border-radius: 16px;
+      box-shadow: 0 20px 44px rgba(15, 35, 95, .14), 0 2px 8px rgba(15, 35, 95, .05);
+      opacity: 0; visibility: hidden; transform: translateY(-8px);
+      transition: opacity .2s ease, transform .2s ease, visibility .2s ease;
+      z-index: 60;
+    }
+    .nav-drop.open .drop-panel { opacity: 1; visibility: visible; transform: translateY(0); }
+    /* 按钮与下拉面板之间保持连续热区：视觉间距保留，热区不断开 */
+    .drop-panel::before {
+      content: ''; position: absolute; left: 0; right: 0; top: -14px; height: 14px;
+      background: transparent; pointer-events: auto;
+    }
+    .drop-item {
+      display: flex; align-items: flex-start; gap: .75rem;
+      padding: .6rem .7rem; border-radius: 12px; text-decoration: none;
+      transition: background .18s ease;
+    }
+    .drop-item:hover { background: #F0F5FF; }
+    .drop-ico {
+      flex: 0 0 34px; width: 34px; height: 34px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      background: #E6EEFF; color: var(--brand); font-size: .95rem;
+    }
+    .drop-name { display: block; font-size: .9rem; font-weight: 600; color: #111827; line-height: 1.25; }
+    .drop-desc { display: block; font-size: .75rem; color: #8A94A6; line-height: 1.4; margin-top: 2px; }
+    .drop-item:hover .drop-name { color: var(--brand); }
+    .drop-sep { height: 1px; margin: 6px 10px; background: #EDF1FA; }
+    .drop-item.drop-home .drop-name { color: #6B7280; font-weight: 500; }
+
+    /* 移动端 */
+    .menu-btn {
+      grid-column: 3; justify-self: end;
+      display: flex; align-items: center; justify-content: center;
+      width: 38px; height: 38px; border-radius: 999px;
+      color: #374151; background: rgba(16, 32, 58, .045);
+      border: 0; padding: 0; cursor: pointer;
+      transition: background-color .2s ease, color .2s ease;
+    }
+    .menu-btn:hover { background: rgba(16, 32, 58, .08); color: #111827; }
+    /* 移动端菜单：与顶栏同源的悬浮圆角面板 */
+    .mobile-menu {
+      pointer-events: auto;
+      max-width: 1040px; margin: 10px auto 0;
+      background: rgba(255, 255, 255, .96);
+      -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+      border: 1px solid rgba(16, 32, 58, .07);
+      border-radius: 22px;
+      box-shadow: 0 12px 32px rgba(15, 35, 95, .1);
+      overflow: hidden;
+    }
+    .mobile-menu a, .mobile-menu .m-sub {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: .75rem 1rem; border-radius: .5rem; color: #374151;
+      font-size: .9375rem; text-decoration: none; transition: background .18s ease, color .18s ease;
+      background: none; border: 0; width: 100%; text-align: left; font-family: inherit; cursor: pointer;
+    }
+    .mobile-menu a:hover, .mobile-menu .m-sub:hover { background: #F0F5FF; color: var(--brand); }
+    .mobile-menu a.nav-current { color: var(--brand); font-weight: 600; background: #F0F5FF; }
+    .m-sub-panel { padding: 2px 0 6px 12px; }
+    .m-sub-panel a { font-size: .875rem; color: #5B6472; padding: .6rem 1rem; }
+    .m-sep { height: 1px; margin: 6px 12px; background: #EDF1FA; }
+
+    /* 胶囊顶栏：响应式收窄 */
+    @media (max-width: 900px) {
+      .site-header { padding: 10px 12px 0; }
+      .header-inner { height: 50px; padding: 0 8px; }
+      .brand-logo { padding: 0 6px; }
+      .brand-logo img { width: 28px; height: 28px; }
+      .menu-btn { width: 34px; height: 34px; }
+      .mobile-menu { margin-top: 8px; }
+    }
+    @media (max-width: 480px) {
+      .site-header { padding: 8px 10px 0; }
+      .header-inner { height: 46px; }
+    }
+
+    /* ================= 统一页尾（居中五栏 + 三段版权） ================= */
+    .site-footer { background: #111827; color: rgba(255, 255, 255, .68); padding: 52px 0 30px; }
+    .footer-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 30px 14px; text-align: center; justify-items: center;
+    }
+    @media (min-width: 768px) { .footer-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px 12px; } }
+    .footer-col { width: 100%; text-align: center; }
+    .footer-col h4 {
+      color: #fff; font-size: .875rem; font-weight: 600; margin: 0 0 12px; letter-spacing: .02em;
+    }
+    .footer-col ul { list-style: none; margin: 0; padding: 0; }
+    .footer-col li { line-height: 1; }
+    .footer-col a, .footer-col span.footer-soon {
+      display: inline-block; padding: .3rem 0; font-size: .8125rem;
+      color: rgba(255, 255, 255, .6); text-decoration: none; transition: color .2s ease;
+    }
+    .footer-col a:hover { color: #fff; }
+    .footer-col span.footer-soon { color: rgba(255, 255, 255, .26); }
+    .footer-copy {
+      margin-top: 34px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, .1);
+      text-align: center; font-size: .8125rem; line-height: 1.95; color: rgba(255, 255, 255, .34);
+    }
+    .footer-copy p { margin: 0; }
+    .footer-copy p.footer-slogan { color: rgba(255, 255, 255, .5); letter-spacing: .08em; }
+</style>
 </head>
-<body class="min-h-screen flex items-center justify-center antialiased">
-  <main class="text-center px-6">
-    <p class="text-sm tracking-widest uppercase text-gray-400 mb-4">Redirecting</p>
-    <h1 class="text-2xl md:text-3xl font-bold text-gray-900 mb-3">正在前往 SKYEditor 独立站</h1>
-    <p class="text-gray-500 text-sm mb-6">SKYEditor 现已独立建站，页面将自动跳转。</p>
-    <a href="https://sky-editor.github.io/" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm text-white" style="background:#1E5BFF">
-      <i class="fa fa-external-link"></i> 前往 sky-editor.github.io
-    </a>
-    <p class="text-xs text-gray-400 mt-8"><a href="index.html" class="hover:text-gray-600">返回 SKY Studio 官网</a></p>
+
+<body class="font-sans">
+
+  <!-- ==================== 导航栏 ==================== -->
+    <!-- ==================== 顶栏（全站统一 · SKY Studio） ==================== -->
+    <!-- ==================== 顶栏（全站统一 · 三段式居中） ==================== -->
+  <header id="siteHeader" class="site-header">
+    <div class="header-inner">
+      <nav class="nav-group nav-group-left" aria-label="主导航">
+        <a href="SKYEditor.html" class="nav-item nav-current">首页</a>
+        <div class="nav-drop" id="productDrop">
+          <button type="button" id="productBtn" class="nav-item" aria-haspopup="true" aria-expanded="false">产品<i class="fa fa-angle-down drop-caret"></i></button>
+          <div class="drop-panel" role="menu" aria-label="产品列表">
+            <a class="drop-item" href="https://sky-studio-io.github.io/SKY%20Systems.html" role="menuitem">
+              <span class="drop-ico"><i class="fa fa-cubes"></i></span>
+              <span><span class="drop-name">SKY Systems</span><span class="drop-desc">面向 PC 与移动端的操作系统，基于 Scratch 语言构建</span></span>
+            </a>
+            <a class="drop-item" href="https://sky-studio-io.github.io/SKY%20IDE.html" role="menuitem">
+              <span class="drop-ico"><i class="fa fa-code"></i></span>
+              <span><span class="drop-name">SKY IDE</span><span class="drop-desc">面向 SKY 生态的集成开发环境，编写、运行、调试、打包一体</span></span>
+            </a>
+            <a class="drop-item" href="SKYEditor.html" role="menuitem">
+              <span class="drop-ico"><i class="fa fa-pencil-square-o"></i></span>
+              <span><span class="drop-name">SKYEditor</span><span class="drop-desc">基于 TurboWarp 的国内 Scratch Mod 编辑器</span></span>
+            </a>
+            <div class="drop-sep"></div>
+            <a class="drop-item drop-home" href="https://sky-studio-io.github.io/" role="menuitem">
+              <span class="drop-ico"><i class="fa fa-home"></i></span>
+              <span><span class="drop-name">返回主站</span><span class="drop-desc">回到 SKY Studio 主站首页</span></span>
+            </a>
+          </div>
+        </div>
+        <a href="https://sky-studio-io.github.io/credits.html" class="nav-item">鸣谢</a>
+      </nav>
+
+      <a href="SKYEditor.html" class="brand-logo" aria-label="SKY Studio">
+        <img src="SKY Studio.svg" alt="SKY Studio" width="48" height="48">
+      </a>
+
+      <nav class="nav-group nav-group-right" aria-label="次级导航">
+        <a href="https://sky-studio-io.github.io/about.html" class="nav-item">关于</a>
+        <a href="https://sky-studio-io.github.io/download.html" class="nav-item">下载</a>
+        <a href="https://sky-studio-io.github.io/repos.html" class="nav-item">仓库</a>
+      </nav>
+
+      <button id="menuBtn" class="menu-btn md:hidden" aria-label="菜单" aria-expanded="false">
+        <i class="fa fa-bars text-xl"></i>
+      </button>
+    </div>
+
+    <div id="mobileMenu" class="mobile-menu md:hidden hidden">
+      <div class="mx-auto max-w-6xl px-4 py-2 flex flex-col">
+        <a href="SKYEditor.html" class="nav-current">首页</a>
+        <button type="button" id="mProductBtn" class="m-sub" aria-expanded="false">
+          <span>产品</span><i class="fa fa-angle-down"></i>
+        </button>
+        <div id="mProductPanel" class="m-sub-panel hidden">
+        <a href="https://sky-studio-io.github.io/SKY%20Systems.html"><span><i class="fa fa-cubes" style="width:1.2em;color:#8A94A6"></i> SKY Systems</span></a>
+        <a href="https://sky-studio-io.github.io/SKY%20IDE.html"><span><i class="fa fa-code" style="width:1.2em;color:#8A94A6"></i> SKY IDE</span></a>
+        <a href="SKYEditor.html"><span><i class="fa fa-pencil-square-o" style="width:1.2em;color:#8A94A6"></i> SKYEditor</span></a>
+        <div class="m-sep"></div>
+        <a href="https://sky-studio-io.github.io/"><span><i class="fa fa-home" style="width:1.2em;color:#8A94A6"></i> 返回主站</span></a>
+        </div>
+        <a href="https://sky-studio-io.github.io/credits.html">鸣谢</a>
+        <div class="m-sep"></div>
+        <a href="https://sky-studio-io.github.io/about.html">关于</a>
+        <a href="https://sky-studio-io.github.io/download.html">下载</a>
+        <a href="https://sky-studio-io.github.io/repos.html">仓库</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== Hero ==================== -->
+    <section id="hero" class="screen">
+      <div class="screen-inner text-center">
+        <p class="brand-mark">SKY Studio</p>
+        <h1 class="product-name">SKYEditor</h1>
+        <hr class="hero-hairline">
+        <p class="hero-motto">愿此行，终抵群星</p>
+
+        <p class="beta-line">内测进行中 · 内测代号 <strong>Distant SKY（远空）</strong></p>
+
+        <div class="beta-cta">
+          <a href="beta.html" class="btn-glow inline-flex items-center gap-2 px-7 py-3 bg-sky-darker hover:bg-sky-darker/90 text-white rounded-xl font-semibold text-sm">
+            <i class="fa fa-paper-plane"></i><span>申请内测资格</span>
+          </a>
+          <div class="mt-3">
+            <a href="https://github.com/SKY-Editor" target="_blank" rel="noopener" class="btn-glow-outline inline-flex items-center gap-2 px-7 py-3 border-2 border-sky-darker/20 text-sky-darker hover:border-sky-darker hover:bg-sky-light/50 rounded-xl font-semibold text-sm">
+              <i class="fa fa-github"></i><span>查看仓库</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 特性 ==================== -->
+    <section id="features" class="screen">
+      <div class="screen-inner">
+        <div class="text-center">
+          <p class="section-eyebrow">Features</p>
+          <h2 class="section-title">远空之内，每一处细节都为创作而备</h2>
+          <p class="section-sub">Distant SKY · Everything You Need to Build</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-x-8 md:gap-y-1 max-w-5xl mx-auto">
+          <div class="feat">
+            <div class="feat-idx">01</div>
+            <div>
+              <p class="feat-title">编译级速度 <span>Compiler Speed</span></p>
+              <p class="feat-desc">沿用 TurboWarp 编译器，把积木脚本编译为 JavaScript 执行，复杂项目的帧率与响应显著优于原生解释器。</p>
+            </div>
+          </div>
+
+          <div class="feat">
+            <div class="feat-idx">02</div>
+            <div>
+              <p class="feat-title">网页与桌面双形态 <span>Web &amp; Desktop</span></p>
+              <p class="feat-desc">浏览器打开即用，也可作为桌面应用安装运行，两种形态共用同一套项目格式与扩展。</p>
+            </div>
+          </div>
+
+          <div class="feat">
+            <div class="feat-idx">03</div>
+            <div>
+              <p class="feat-title">多主题隔离 <span>Theme Isolation</span></p>
+              <p class="feat-desc">SKY Editor 定制样式限定在专属作用域内生效，与其它主题共存互不干扰，切换主题不掉样式、不污染上游。</p>
+            </div>
+          </div>
+
+          <div class="feat">
+            <div class="feat-idx">04</div>
+            <div>
+              <p class="feat-title">窗口化界面 <span>Windowed UI</span></p>
+              <p class="feat-desc">面板即窗口，支持停靠、浮动与贴边，大屏创作时可以把工作区铺开成你想要的样子。</p>
+            </div>
+          </div>
+
+          <div class="feat">
+            <div class="feat-idx">05</div>
+            <div>
+              <p class="feat-title">扩展生态聚合 <span>Ecosystem</span></p>
+              <p class="feat-desc">聚合 AstraEditor、02Engine、Bilup、FrostEditor、RemixWarp、NeoWarp 等来源的扩展与扩展库，一处配齐。</p>
+            </div>
+          </div>
+
+          <div class="feat">
+            <div class="feat-idx">06</div>
+            <div>
+              <p class="feat-title">项目兼容 <span>Compatibility</span></p>
+              <p class="feat-desc">直接打开标准 .sb3 与各家改版产出的项目文件，扩展齐全即可运行，不做格式转换。</p>
+            </div>
+          </div>
+
+          <div class="feat">
+            <div class="feat-idx">07</div>
+            <div>
+              <p class="feat-title">打包与加密 <span>Packager</span></p>
+              <p class="feat-desc">把作品打包成 HTML / zip / 桌面应用，并支持作品加密，交付与分发都在编辑器内完成。</p>
+            </div>
+          </div>
+
+          <div class="feat">
+            <div class="feat-idx">08</div>
+            <div>
+              <p class="feat-title">媒体与音频 <span>Media &amp; Audio</span></p>
+              <p class="feat-desc">独立的音频引擎与音乐播放器，素材导入、音效处理与后台播放都有配套能力。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-2 mt-6 max-w-4xl mx-auto">
+          <span class="chip"><i class="fa fa-check text-sky-darker"></i> 深色模式</span>
+          <span class="chip"><i class="fa fa-check text-sky-darker"></i> 60 FPS</span>
+          <span class="chip"><i class="fa fa-check text-sky-darker"></i> 自定义舞台尺寸</span>
+          <span class="chip"><i class="fa fa-check text-sky-darker"></i> 背包 Backpack</span>
+          <span class="chip"><i class="fa fa-check text-sky-darker"></i> 实时调试器</span>
+          <span class="chip"><i class="fa fa-check text-sky-darker"></i> addons 插件</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 界面 ==================== -->
+    <section id="interface" class="screen">
+      <div class="screen-inner">
+        <div class="text-center">
+          <p class="section-eyebrow">Interface</p>
+          <h2 class="section-title">熟悉的积木，更开阔的远空</h2>
+          <p class="section-sub">A Familiar Editor, A Wider Sky</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+          <div>
+            <div class="shot">编辑器主界面 — Screenshot</div>
+            <h3 class="font-semibold text-gray-800 text-lg leading-tight">积木编辑器</h3>
+            <p class="text-gray-400 text-sm">Block Editor</p>
+            <p class="text-gray-500 text-sm mt-2 leading-relaxed">积木区、代码区、舞台三栏布局，支持缩放与布局存档。</p>
+          </div>
+          <div>
+            <div class="shot">调试面板 — Screenshot</div>
+            <h3 class="font-semibold text-gray-800 text-lg leading-tight">实时调试器</h3>
+            <p class="text-gray-400 text-sm">Live Debugger</p>
+            <p class="text-gray-500 text-sm mt-2 leading-relaxed">查看角色变量、克隆体与运行状态，定位问题不必靠猜。</p>
+          </div>
+          <div>
+            <div class="shot">音乐播放器 — Screenshot</div>
+            <h3 class="font-semibold text-gray-800 text-lg leading-tight">音乐播放器</h3>
+            <p class="text-gray-400 text-sm">Music Player</p>
+            <p class="text-gray-500 text-sm mt-2 leading-relaxed">创作时随手放歌，账号登录与歌单管理集成在编辑器内。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 生态与兼容 ==================== -->
+    <section id="ecosystem" class="screen">
+      <div class="screen-inner">
+        <div class="text-center">
+          <p class="section-eyebrow">Ecosystem</p>
+          <h2 class="section-title">一个编辑器，装下整片星海</h2>
+          <p class="section-sub">One Editor, One Sky</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 items-start max-w-5xl mx-auto">
+          <div>
+            <h3 class="font-bold text-gray-900 text-base mb-3">同步策略</h3>
+            <p class="text-gray-600 text-sm leading-relaxed mb-4">SKYEditor 只与 TurboWarp 一条主线同步，保证内核干净、可随时跟上上游；其它改版的优秀功能以「移植」方式引入，不与任何一家做 git 同步。</p>
+            <h3 class="font-bold text-gray-900 text-base mb-3">聚合来源</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="chip">AstraEditor</span>
+              <span class="chip">02Engine</span>
+              <span class="chip">Bilup</span>
+              <span class="chip">FrostEditor</span>
+              <span class="chip">RemixWarp</span>
+              <span class="chip">NeoWarp</span>
+              <span class="chip">PenguinMod</span>
+              <span class="chip">Mist</span>
+              <span class="chip">SharkPool</span>
+            </div>
+          </div>
+
+          <div class="bg-white/70 rounded-2xl p-5 md:p-6 shadow-sm">
+            <h3 class="font-bold text-gray-900 text-base mb-3">兼容性边界</h3>
+            <table class="compat">
+              <thead>
+                <tr><th>项目类型</th><th>支持情况</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>标准 .sb3（普通积木 + 官方扩展）</td><td class="ok">可打开运行</td></tr>
+                <tr><td>各家改版的自定义扩展项目</td><td class="ok">扩展齐全即可运行</td></tr>
+                <tr><td>02Engine 的内联 JS / 自定义报告器</td><td class="no">暂不支持</td></tr>
+                <tr><td>NeoWarp 的 .npnp 私有加密格式</td><td class="no">不适用</td></tr>
+              </tbody>
+            </table>
+            <p class="text-gray-400 text-xs mt-3 leading-relaxed">我们如实标注边界，不承诺做不到的兼容。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 版本 ==================== -->
+    <section id="changelog" class="screen">
+      <div class="screen-inner">
+        <div class="text-center">
+          <p class="section-eyebrow">Distant</p>
+          <h2 class="section-title">远空内测，正在进行</h2>
+          <p class="section-sub">Internal Beta · Distant SKY（远空）</p>
+        </div>
+
+        <div class="max-w-3xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="card-hover bg-white rounded-2xl shadow-lg p-7 md:p-8">
+            <p class="text-xs font-semibold tracking-widest text-sky-darker uppercase mb-2">Version</p>
+            <p class="text-3xl font-extrabold text-gray-900 mb-1 whitespace-nowrap" data-skyeditor-version></p>
+            <p class="text-gray-400 text-sm mb-4">内测代号 Distant SKY（远空）</p>
+            <p class="text-gray-600 text-sm leading-relaxed mb-5">为积木而生的国产 Scratch 编辑器：基于 TurboWarp 深度定制，编译级运行速度、窗口化创作界面，聚合国内各大改版编辑器的扩展生态。内测期间功能仍在迭代，最新构建与版本说明发布在 GitHub Releases。</p>
+            <a href="https://github.com/SKY-Editor" target="_blank" rel="noopener" class="btn-glow-outline inline-flex items-center gap-2 px-6 py-3 border-2 border-sky-darker/20 text-sky-darker hover:border-sky-darker hover:bg-sky-light/50 rounded-xl font-semibold text-sm">
+              <i class="fa fa-list-alt"></i> 查看组织仓库
+            </a>
+          </div>
+
+          <div class="card-hover bg-white rounded-2xl shadow-lg p-7 md:p-8">
+            <p class="text-xs font-semibold tracking-widest text-sky-darker uppercase mb-2">License</p>
+            <p class="text-lg font-bold text-gray-900 mb-3">开源与协议</p>
+            <ul class="text-gray-600 text-sm leading-relaxed space-y-2">
+              <li><i class="fa fa-angle-right text-sky-darker mr-1"></i> 基于 TurboWarp（GPL-3.0）与 scratch-gui（MIT）构建</li>
+              <li><i class="fa fa-angle-right text-sky-darker mr-1"></i> 修改与来源已在项目内按协议注明</li>
+              <li><i class="fa fa-angle-right text-sky-darker mr-1"></i> 引用或改编的第三方实现均登记贡献来源</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 下载 ==================== -->
+    <section id="download" class="screen">
+      <div class="screen-inner">
+        <div class="max-w-3xl mx-auto text-center">
+          <p class="section-eyebrow">Get Started</p>
+          <h2 class="section-title">登上远空，开始创作</h2>
+          <p class="section-sub">Join the Distant SKY Beta and Start Building</p>
+
+          <div class="card-hover bg-white rounded-2xl shadow-lg p-8 md:p-10 text-center">
+            <h3 class="text-2xl font-bold text-gray-900 mb-2">SKYEditor <span class="whitespace-nowrap" data-skyeditor-version></span></h3>
+            <p class="text-gray-400 text-sm mb-7 tracking-wide">· Web · Desktop</p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <a href="beta.html" class="btn-glow inline-flex items-center gap-2 px-9 py-3.5 bg-sky-darker hover:bg-sky-darker/90 text-white rounded-xl font-semibold text-base">
+                <i class="fa fa-download"></i> 立即下载 Download
+              </a>
+              <a href="https://github.com/SKY-Editor" target="_blank" rel="noopener" class="btn-glow-outline inline-flex items-center gap-2 px-9 py-3.5 border-2 border-sky-darker/20 text-sky-darker hover:border-sky-darker hover:bg-sky-light/50 rounded-xl font-semibold text-base">
+                <i class="fa fa-github"></i> 源码仓库 Repository
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <!-- ==================== 页脚 ==================== -->
+    <!-- ==================== 页尾（居中五栏 + 三段版权） ==================== -->
+  <footer id="siteFooter" class="site-footer">
+    <div class="mx-auto max-w-6xl px-4">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>产品</h4>
+          <ul>
+            <li><a href="https://sky-studio-io.github.io/SKY%20Systems.html">SKY Systems</a></li>
+            <li><a href="https://sky-studio-io.github.io/SKY%20IDE.html">SKY IDE</a></li>
+            <li><a href="SKYEditor.html">SKYEditor</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>资源</h4>
+          <ul>
+            <li><a href="https://sky-studio-io.github.io/repos.html">项目文档</a></li>
+            <li><a href="https://sky-studio-io.github.io/download.html">下载中心</a></li>
+            <li><a href="https://github.com/SKY-Studio-cn">开源仓库</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>更多</h4>
+          <ul>
+            <li><a href="https://github.com/SKY-Studio-cn">社区</a></li>
+            <li><a href="beta.html">内测申请</a></li>
+            <li><a href="https://sky-studio-io.github.io/credits.html">鸣谢</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>法律</h4>
+          <ul>
+            <li><span class="footer-soon">隐私政策（即将发布）</span></li>
+            <li><span class="footer-soon">服务条款（即将发布）</span></li>
+            <li><a href="https://github.com/SKY-Studio-cn/SKY-UI/blob/main/SKYUI%E5%BC%80%E5%8F%91%E8%80%85%E5%8D%8F%E8%AE%AE%EF%BC%88%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%EF%BC%89.md">开发者协议</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>关于</h4>
+          <ul>
+            <li><a href="https://sky-studio-io.github.io/about.html">关于我们</a></li>
+            <li><a href="https://github.com/SKY-Studio-cn">加入我们</a></li>
+            <li><a href="https://github.com/SKY-Studio-cn/issues">联系我们</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-copy">
+        <p class="footer-slogan">愿此行，终抵群星</p>
+        <p>&copy; SKY Studio. All rights reserved.</p>
+        <p>SKYEditor 基于 TurboWarp（GPL-3.0）构建，非 Scratch 官方产品。</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* ================= 统一顶栏交互（下拉 / 移动菜单 / 锚点） ================= */
+    (function () {
+      var menuBtn = document.getElementById('menuBtn');
+      var mobileMenu = document.getElementById('mobileMenu');
+      function icon(open) {
+        if (!menuBtn) return;
+        var i = menuBtn.querySelector('i');
+        if (!i) return;
+        i.classList.add(open ? 'fa-times' : 'fa-bars');
+        i.classList.remove(open ? 'fa-bars' : 'fa-times');
+      }
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', function () {
+          var wasOpen = !mobileMenu.classList.contains('hidden');
+          mobileMenu.classList.toggle('hidden');
+          menuBtn.setAttribute('aria-expanded', wasOpen ? 'false' : 'true');
+          icon(!wasOpen);
+        });
+        mobileMenu.querySelectorAll('a').forEach(function (a) {
+          a.addEventListener('click', function () {
+            mobileMenu.classList.add('hidden');
+            menuBtn.setAttribute('aria-expanded', 'false');
+            icon(false);
+          });
+        });
+      }
+      var drop = document.getElementById('productDrop');
+      var dropBtn = document.getElementById('productBtn');
+      if (drop && dropBtn) {
+        var closeTimer = null;
+        function cancelClose() { if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; } }
+        function closeDrop() { cancelClose(); drop.classList.remove('open'); dropBtn.setAttribute('aria-expanded', 'false'); }
+        function openDrop() { cancelClose(); drop.classList.add('open'); dropBtn.setAttribute('aria-expanded', 'true'); }
+        function scheduleClose() { cancelClose(); closeTimer = setTimeout(closeDrop, 120); }
+        dropBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          drop.classList.contains('open') ? closeDrop() : openDrop();
+        });
+        dropBtn.addEventListener('mouseenter', openDrop);
+        dropBtn.addEventListener('focus', openDrop);
+        drop.addEventListener('mouseenter', openDrop);
+        drop.addEventListener('mouseleave', scheduleClose);
+        document.addEventListener('click', function (e) { if (!drop.contains(e.target)) closeDrop(); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' || e.keyCode === 27) closeDrop(); });
+      }
+      var mProdBtn = document.getElementById('mProductBtn');
+      var mProdPanel = document.getElementById('mProductPanel');
+      if (mProdBtn && mProdPanel) {
+        mProdBtn.addEventListener('click', function () {
+          mProdPanel.classList.toggle('hidden');
+          mProdBtn.setAttribute('aria-expanded', mProdPanel.classList.contains('hidden') ? 'false' : 'true');
+        });
+      }
+      document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          var href = this.getAttribute('href');
+          if (!href || href === '#') { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+          var t = document.querySelector(href);
+          if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+        });
+      });
+    })();
+    /* ================= 顶栏滚动背板：顶部贴合背景，下滚超过 8px 才出现背板 ================= */
+    (function () {
+      var header = document.getElementById('siteHeader');
+      if (!header) return;
+      var lastState = null;
+      function sync() {
+        var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+        var on = y > 8;
+        if (on === lastState) return;
+        lastState = on;
+        if (on) header.classList.add('is-scrolled');
+        else header.classList.remove('is-scrolled');
+      }
+      window.addEventListener('scroll', sync, { passive: true });
+      window.addEventListener('resize', sync, { passive: true });
+      sync();
+    })();
+  </script>
+
   <script src="version.js"></script>
 </body>
 </html>
