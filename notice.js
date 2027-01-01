@@ -1,6 +1,6 @@
 /* SKY Studio 服务变更通知 · 顶部置顶公告
  * 在页面 </body> 前引入本文件即可：
- *   1. 在顶栏（tab 栏）正下方固定一条「置顶公告」胶囊条，点击（或回车）打开通知全文弹窗；
+ *   1. 在顶栏（tab 栏）正下方固定一条「置顶公告」胶囊条，页面载入后默认自动弹出通知全文，关闭后点击置顶条（或回车）可再次打开；
  *   2. 顺带提供停服后被禁用导航项（.nav-item.is-disabled / .mobile-menu span.is-disabled）的统一灰置样式；
  *   3. 不依赖任何第三方库，样式自带，适用于 SKY Studio / SKYEditor 两个官网的所有页面。
  */
@@ -46,16 +46,16 @@
     '#skyNotice .skn-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:#EEF4FF;color:#1E5BFF;font-size:12px;font-weight:700;letter-spacing:.08em;margin-bottom:14px;line-height:1.6}',
     '#skyNotice .skn-title{margin:0 0 18px;font-size:26px;line-height:1.3;font-weight:800;letter-spacing:-.01em;color:#0F172A}',
     '#skyNotice .skn-rule{width:44px;height:3px;border-radius:3px;background:#1E5BFF;margin:0 auto 22px;opacity:.85}',
-    '#skyNotice .skn-body{margin:0;font-size:14.5px;line-height:1.95;color:#4B5563;text-align:left;text-wrap:pretty}',
+    '#skyNotice .skn-body{margin:0;font-size:14.5px;line-height:1.95;color:#4B5563;text-align:center;text-wrap:pretty}',
     '#skyNotice .skn-body p{margin:0 0 12px}',
     '#skyNotice .skn-body p:last-child{margin-bottom:0}',
     '#skyNotice .skn-br{display:inline}',
     '@media (max-width:430px){#skyNotice .skn-br{display:none}}',
-    '#skyNotice .skn-thanks{margin:20px 0 0;padding-top:18px;border-top:1px dashed #E5E7EB;font-size:14.5px;line-height:1.95;color:#4B5563;text-align:left}',
+    '#skyNotice .skn-thanks{margin:20px 0 0;padding-top:18px;border-top:1px dashed #E5E7EB;font-size:14.5px;line-height:1.95;color:#4B5563;text-align:center}',
     '#skyNotice .skn-thanks p{margin:0}',
     '#skyNotice .skn-thanks .skn-motto{margin:16px 0 6px;font-size:20px;font-weight:800;letter-spacing:.06em;color:#1E5BFF;text-align:center}',
-    '#skyNotice .skn-thanks .skn-sign{margin:0;font-size:14px;color:#6B7280;text-align:right}',
-    '#skyNotice .skn-thanks .skn-date{margin:2px 0 0;font-size:13px;color:#9CA3AF;text-align:right;letter-spacing:.02em;font-variant-numeric:tabular-nums}',
+    '#skyNotice .skn-thanks .skn-sign{margin:4px 0 0;font-size:14px;color:#6B7280;text-align:center}',
+    '#skyNotice .skn-thanks .skn-date{margin:2px 0 0;font-size:13px;color:#9CA3AF;text-align:center;letter-spacing:.02em;font-variant-numeric:tabular-nums}',
     '#skyNotice .skn-ok{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:24px;padding:14px 24px;border:0;border-radius:14px;background:#1E5BFF;color:#FFFFFF;font-size:15px;font-weight:700;font-family:inherit;letter-spacing:.02em;cursor:pointer;transition:background .2s ease,box-shadow .2s ease}',
     '#skyNotice .skn-ok:hover{background:#1A50E0;box-shadow:0 10px 28px rgba(30,91,255,.30)}',
     '#skyNotice .skn-ok:focus-visible{outline:3px solid rgba(30,91,255,.35);outline-offset:2px}',
@@ -147,8 +147,10 @@
     var root = document.documentElement;
     var card = wrap.querySelector('.skn-card');
     var closeTimer = null;
+    var autoTimer = null;
 
     function open() {
+      if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
       if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
       wrap.hidden = false;
       root.classList.add('sky-notice-open');
@@ -189,6 +191,9 @@
       var hit = e.target && e.target.closest ? e.target.closest('[data-skn-close]') : null;
       if (hit) close();
     });
+
+    /* 进入页面后默认自动弹出通知全文（关闭后仍可点顶部置顶条再次打开） */
+    autoTimer = window.setTimeout(open, 380);
   }
 
   if (document.readyState === 'loading') {
